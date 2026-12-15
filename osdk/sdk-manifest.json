@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-072-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0729",
+  "ontologySha256": "397e05065a91b7308fe4e019cff25f2918eed152c9f1fa4add82c7094f7a1abc",
+  "ontologyMetadataSha256": "e1e016c2995b4ed1fa0d9699f3a6f735d77426db25d55cebaf51e69ceba50e2c",
+  "sdkTreeSha256": "da552ac7a2710338aacdd1da30ee6835f805b30b957ddbe43e2db99fbbeabf71",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9676c832bdc105b2ccd3fd640e25a9ff2e9d5dff707c227e9d8d165e46c12cbb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "909d3e77dd59d5be00ac1d922b641c234117fae83cdbaca4eb992675cb54bb50"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "820af8a9a4181fa4f918547ac5afb0f403d4645c6917e4dcbad05ae0c412c21e"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "4ef4f32a8a7ee2dc65b1e6dc84cf9d4310e08384d968b8cde8df46eabdcaa379"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateOreShipment.ts",
+      "sha256": "5ca372fc8c03f6e2499e6688f9a45c767f40281f3fa58ddfbbb562c0f8c21362"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "a47a43d797af5304e77891faea8e65ad0c148ad9dde279084919fd8de1f912ec"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernorDirective.ts",
+      "sha256": "f3292f7b3cbe5aceec5f72b29c0e460b651055f4cea2b25c0b7c92fe666a846c"
+    },
+    {
+      "path": "sdk/ontology/actions/logOreProduction.ts",
+      "sha256": "1bdc32be6720ac7201167ceb19a1f1bb0e42194c74af1a5dde343fcc4411e45f"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "f2cf4970d1deea8aaadf1336529bb0e19939a806ae529995aa3eb57be6b04973"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7b8ab2e8e227d45f6d400d71021e0aac2be51463b96740efb27839f2fec3c2f3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dfd3f5cc53e60cd7f46f37151777ce3d17f75ac67d746912ad1bee2c078a53fa"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "bf523283c58cc922e1b34abcd5cd36dddf1a5ea15fb7ec1f2a907b1d7117ab23"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDirective.ts",
+      "sha256": "4e1df7edabeb621ac313233ad0f1b7c81a520241f6eef9a3df0379226e7b18a6"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceSchedule.ts",
+      "sha256": "81ca86b4ad297c8d6a05c21d47915c37fab4ff1c5cae71c0e60848575619e595"
+    },
+    {
+      "path": "sdk/ontology/objects/OreProductionRecord.ts",
+      "sha256": "35d3b7bd6268edd2a6e73d86e3d6d9717f0a86a3f4e02ee4658d10485d00c261"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "708f3911b674a459e1bd8de84f07db25529030529ede35f4bdaf23c88caa9a53"
+    },
+    {
+      "path": "sdk/ontology/objects/ShipmentOrder.ts",
+      "sha256": "ede102a349f0fde50e85cba7a8b86505998ac43c454ee6bd45b14388083d59d9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
