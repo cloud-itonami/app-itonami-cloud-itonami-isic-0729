@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorDirective } from './GovernorDirective.js';
-import type { ShipmentOrder } from './ShipmentOrder.js';
+import type { Isic0729SchemeEntry } from './Isic0729SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyConcern {
+export namespace Isic0729Receipt {
   export type PropertyKeys =
-    | 'concernCategory'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'locationRef'
-    | 'reportedAt'
-    | 'severity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governorDirectives: GovernorDirective.ObjectSet;
-    readonly relatedShipments: $SingleLinkAccessor<ShipmentOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0729SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace SafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace SafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocationRef'
+     *   display name: 'ReceiptId'
      */
-    readonly locationRef: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RootCid'
      */
-    readonly severity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace SafetyConcern {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyConcern, SafetyConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0729Receipt, Isic0729Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcern.Props = keyof SafetyConcern.Props,
-  > = $Osdk.Instance<SafetyConcern, OPTIONS, K>;
+    K extends keyof Isic0729Receipt.Props = keyof Isic0729Receipt.Props,
+  > = $Osdk.Instance<Isic0729Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyConcern.Props = keyof SafetyConcern.Props,
+    K extends keyof Isic0729Receipt.Props = keyof Isic0729Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyConcern extends $ObjectTypeDefinition {
+export interface Isic0729Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyConcern';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0729Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyConcern.ObjectSet;
-    props: SafetyConcern.Props;
-    linksType: SafetyConcern.Links;
-    strictProps: SafetyConcern.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SafetyConcern';
-    description: 'A flagged surface mine-safety concern that always escalates to human specialists; never auto-resolved by the LLM advisor.';
-    displayName: 'Safety Concern';
+    objectSet: Isic0729Receipt.ObjectSet;
+    props: Isic0729Receipt.Props;
+    linksType: Isic0729Receipt.Links;
+    strictProps: Isic0729Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0729Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0729.';
+    displayName: 'ISIC-0729 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorDirectives: $ObjectMetadata.Link<GovernorDirective, true>;
-      relatedShipments: $ObjectMetadata.Link<ShipmentOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0729SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      concernCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'OntologyVerificationState'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocationRef'
+       *   display name: 'ReceiptId'
        */
-      locationRef: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RootCid'
        */
-      severity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface SafetyConcern extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyConcern';
+    rid: 'ri.Isic0729Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyConcern = {
+export const Isic0729Receipt = {
   type: 'object',
-  apiName: 'SafetyConcern',
+  apiName: 'Isic0729Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyConcern',
+    rid: 'ri.Isic0729Receipt',
   },
-} satisfies SafetyConcern & { internalDoNotUseMetadata: { rid: string } } as SafetyConcern;
+} satisfies Isic0729Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0729Receipt;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShipmentOrder } from './ShipmentOrder.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
+import type { Isic0729ConceptNode } from './Isic0729ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OreProductionRecord {
+export namespace Isic0729CrosswalkEdge {
   export type PropertyKeys =
-    | 'commodityType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gradePercent'
-    | 'isVerified'
-    | 'loggedAt'
-    | 'tonnage'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly maintenanceSchedules: $SingleLinkAccessor<MaintenanceSchedule>;
-    readonly shipmentOrders: ShipmentOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0729ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommodityType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commodityType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace OreProductionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace OreProductionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GradePercent'
+     *   display name: 'MappingRelation'
      */
-    readonly gradePercent: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Tonnage'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tonnage: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace OreProductionRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OreProductionRecord, OreProductionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0729CrosswalkEdge, Isic0729CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OreProductionRecord.Props = keyof OreProductionRecord.Props,
-  > = $Osdk.Instance<OreProductionRecord, OPTIONS, K>;
+    K extends keyof Isic0729CrosswalkEdge.Props = keyof Isic0729CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0729CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OreProductionRecord.Props = keyof OreProductionRecord.Props,
+    K extends keyof Isic0729CrosswalkEdge.Props = keyof Isic0729CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OreProductionRecord extends $ObjectTypeDefinition {
+export interface Isic0729CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OreProductionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0729CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OreProductionRecord.ObjectSet;
-    props: OreProductionRecord.Props;
-    linksType: OreProductionRecord.Links;
-    strictProps: OreProductionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OreProductionRecord';
-    description: 'An immutable record of ore output from a mining operation, capturing commodity type, grade, and tonnage for copper, lithium, nickel, cobalt, or rare-earth elements.';
-    displayName: 'Ore Production Record';
+    objectSet: Isic0729CrosswalkEdge.ObjectSet;
+    props: Isic0729CrosswalkEdge.Props;
+    linksType: Isic0729CrosswalkEdge.Links;
+    strictProps: Isic0729CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0729CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0729 concepts to external registries.';
+    displayName: 'ISIC-0729 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface OreProductionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceSchedules: $ObjectMetadata.Link<MaintenanceSchedule, false>;
-      shipmentOrders: $ObjectMetadata.Link<ShipmentOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0729ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommodityType'
+       *   display name: 'CanonicalTargetId'
        */
-      commodityType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface OreProductionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface OreProductionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GradePercent'
+       *   display name: 'MappingRelation'
        */
-      gradePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Tonnage'
+       *   display name: 'TargetConceptCode'
        */
-      tonnage: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface OreProductionRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OreProductionRecord';
+    rid: 'ri.Isic0729CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OreProductionRecord = {
+export const Isic0729CrosswalkEdge = {
   type: 'object',
-  apiName: 'OreProductionRecord',
+  apiName: 'Isic0729CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OreProductionRecord',
+    rid: 'ri.Isic0729CrosswalkEdge',
   },
-} satisfies OreProductionRecord & { internalDoNotUseMetadata: { rid: string } } as OreProductionRecord;
+} satisfies Isic0729CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0729CrosswalkEdge;
